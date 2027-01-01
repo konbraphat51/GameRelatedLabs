@@ -5,7 +5,7 @@ from common import *
 STEPS = """## 手順
 
 1. データを更新する: `python scripts/update.py`(数分。追加パッケージは不要)
-2. `data/review_queue.jsonl` の人を調べる。方法と出力形式は [docs-review/REVIEW_GUIDE.md](../blob/main/docs-review/REVIEW_GUIDE.md)
+2. `data/review_queue.jsonl` の人を調べる。方法と出力形式は [docs-review/REVIEW_GUIDE.md](https://github.com/konbraphat51/GameRelatedLabs/blob/main/docs-review/REVIEW_GUIDE.md)
 3. 結果を取り込む: `python scripts/import_reviews.py 結果ファイル.jsonl`
 4. サイトを作り直す: `python scripts/build.py`
 5. `docs/index.html` を開いて確認し、コミットして `main` に入れる

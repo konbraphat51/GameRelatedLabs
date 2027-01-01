@@ -3,16 +3,16 @@
  "papers": 7096,
  "people": 1327,
  "status": {
-  "faculty": 692,
+  "faculty": 695,
   "industry": 66,
-  "junior": 82,
-  "left": 16,
+  "junior": 85,
+  "left": 18,
   "student": 44,
-  "unknown": 427
+  "unknown": 419
  },
  "japan": 88,
- "international": 604,
- "review_new": 11,
+ "international": 607,
+ "review_new": 0,
  "review_recheck": 0,
  "venues": {
   "CoG": {
