@@ -2,7 +2,7 @@
 const REGION = document.body.dataset.region, PAGE = 60;
 const T = {
   ja: {
-    brand: "ゲーム研究 指導教員リスト", japan: "日本版", international: "国際版", other: "English",
+    brand: "ゲーム研究 指導教員リスト", japan: "日本版", international: "国際版",
     h_japan: "日本の大学で指導を受けられそうな研究者", h_international: "海外の大学で指導を受けられそうな研究者",
     lead: (r, n) => `日本デジタルゲーム学会・CoG・FDG・DiGRAに、合わせて${r[0]}本以上、${r[1]}年以上にわたって登場した著者です。`,
     q: "名前・大学・学部・キーワード", country: "国・地域", theme: "研究分野", status: "指導の可能性", sort: "並び順", all: "すべて", allThemes: "すべての分野",
@@ -18,7 +18,7 @@ const T = {
     foot: d => `最終更新 ${d}。分野は論文題目の語から自動で付けています。受け入れの可否や定員は調べていないので、出願前に本人か大学の最新情報を確認してください。`, how: "調べ方と読み方"
   },
   en: {
-    brand: "Game Research Supervisors", japan: "Japan", international: "International", other: "日本語",
+    brand: "Game Research Supervisors", japan: "Japan", international: "International",
     h_japan: "Possible supervisors at universities in Japan", h_international: "Possible supervisors outside Japan",
     lead: r => `Authors with at least ${r[0]} papers across at least ${r[1]} different years at DiGRA JAPAN, CoG, FDG and DiGRA combined.`,
     q: "Name, university, department or keyword", country: "Country or region", theme: "Research area", status: "Supervision", sort: "Sort by", all: "All", allThemes: "All areas",
@@ -34,13 +34,19 @@ const T = {
     foot: d => `Updated ${d}. Research areas are assigned automatically from paper titles. Openings and capacity were not checked: confirm with the person or university before applying.`, how: "Method and definitions"
   }
 };
+// English for the Japanese titles in the data. A title that is not listed is shown as it is.
+const TITLES = {
+  "教授": "Professor", "准教授": "Associate Professor", "講師": "Lecturer", "助教": "Assistant Professor", "助教（Assistant Professor）": "Assistant Professor",
+  "特任教授": "Specially Appointed Professor", "特命助教": "Specially Appointed Assistant Professor", "非常勤講師": "Part-time Lecturer",
+  "特任研究員": "Project Researcher", "専門研究員": "Research Specialist", "博士研究員": "Postdoctoral Researcher", "研究支援者": "Research Support Staff", "情報学研究所助手": "Research Associate",
+  "学長・教授": "President, Professor", "副学長・教授": "Vice President, Professor", "理事・副学長": "Trustee, Vice President", "教授（特命副学長）": "Professor (Specially Appointed Vice President)"
+};
 const VENUES = ["DiGRAJ", "CoG", "FDG", "DiGRA"], YEAR = +META.updated.slice(0, 4);
 const params = new URLSearchParams(location.search);
 const DEFAULTS = { q: "", c: "", t: "", s: "can", o: "total", v: "", r: "" };
 const state = {};
 for (const k in DEFAULTS) state[k] = params.get(k) ?? DEFAULTS[k];
-let lang = params.get("lang") || document.body.dataset.lang, shown = PAGE;
-if (!T[lang]) lang = "ja";
+let lang = Lang.current, shown = PAGE;
 for (const [k, o] of [["s", "st"], ["o", "so"]]) if (!(state[k] in T.ja[o])) state[k] = DEFAULTS[k];
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
@@ -49,7 +55,7 @@ const link = (u, t) => safe(u) ? `<a href="${safe(u)}" target="_blank" rel="noop
 const fold = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const people = PEOPLE.filter(p => (p.country === "JP") === (REGION === "japan"));
 for (const p of people) {
-  const text = [p.name, p.name_ja, p.title, p.org, p.org_en, p.dept, p.city, ...(p.topics || []), ...(p.topics_ja || []), ...p.papers.map(x => x[2])].filter(Boolean).join(" ");
+  const text = [p.name, p.name_ja, p.title, TITLES[p.title], p.org, p.org_en, p.dept, p.city, ...(p.topics || []), ...(p.topics_ja || []), ...p.papers.map(x => x[2])].filter(Boolean).join(" ");
   p.text = fold(text + " " + (p.name_ja || "").replace(/\s/g, ""));
 }
 const groups = {
@@ -58,6 +64,7 @@ const groups = {
 };
 const country = c => { try { return new Intl.DisplayNames([lang], { type: "region" }).of(c); } catch { return c; } };
 const orgOf = p => lang === "en" ? p.org_en || p.org : p.org;
+const titleOf = p => lang === "en" && TITLES[p.title] || p.title;
 const nameOf = p => lang === "ja" && REGION === "japan" && p.name_ja || p.name;
 
 function select() {
@@ -79,7 +86,7 @@ function card(p) {
   let post = "";
   if (p.status === "faculty" || p.status === "junior") {
     const where = [p.dept, REGION === "international" && [p.city, p.country && country(p.country)].filter(Boolean).join(", ")].filter(Boolean).map(esc).join(en ? ", " : "／");
-    post = `<p class="post"><b>${esc(orgOf(p))}</b>　${esc(p.title || t.titleless)}${where ? "<br>" + where : ""}</p>`;
+    post = `<p class="post"><b>${esc(orgOf(p))}</b>${en ? ", " : "　"}${esc(titleOf(p) || t.titleless)}${where ? "<br>" + where : ""}</p>`;
   } else if (p.status === "unknown" && p.org) post = `<p class="post">${t.lastAff}${esc(p.org)}</p>`;
   const topics = (en ? p.topics : p.topics_ja || p.topics) || [];
   const ev = p.source === "orcid" ? "" : link(p.evidence, t.ev);
@@ -97,7 +104,7 @@ function draw() {
   document.getElementById("more").hidden = list.length <= shown;
   const q = new URLSearchParams();
   for (const k in state) if (state[k] !== DEFAULTS[k]) q.set(k, state[k]);
-  if (lang !== document.body.dataset.lang) q.set("lang", lang);
+  if (Lang.param) q.set("lang", Lang.param);
   try { history.replaceState(null, "", q.size ? "?" + q : location.pathname); } catch { /* file:// */ }
 }
 
@@ -108,10 +115,11 @@ function frame() {
   const n = {};
   for (const p of people) if (p.status === "faculty" && p.country) n[p.country] = (n[p.country] || 0) + 1;
   const countries = Object.keys(n).sort((a, b) => n[b] - n[a]).map(c => opt(c, `${country(c)} (${n[c]})`, state.c)).join("");
-  const nav = r => `<a href="../${r}/${lang === (r === "japan" ? "ja" : "en") ? "" : "?lang=" + lang}"${r === REGION ? ' aria-current="page"' : ""}>${t[r]}</a>`;
+  const carry = Lang.param && "?lang=" + Lang.param;
+  const nav = r => `<a href="../${r}/${carry}"${r === REGION ? ' aria-current="page"' : ""}>${t[r]}</a>`;
   const vs = state.v.split(",");
-  document.getElementById("app").innerHTML = `<header class="top"><div class="bar"><a class="brand" href="../">${t.brand}</a><nav>${nav("japan")}${nav("international")}</nav><button id="lang" lang="${lang === "ja" ? "en" : "ja"}">${t.other}</button></div></header>
-<main><h1>${t["h_" + REGION]}</h1><p class="lead">${t.lead(META.rule)} <a href="../${lang === "en" ? "#en" : ""}">${t.how}</a></p>
+  document.getElementById("app").innerHTML = `<header class="top"><div class="bar"><a class="brand" href="../${carry}">${t.brand}</a><nav>${nav("japan")}${nav("international")}</nav>${Lang.switcher()}</div></header>
+<main><h1>${t["h_" + REGION]}</h1><p class="lead">${t.lead(META.rule)} <a href="../${carry}#method">${t.how}</a></p>
 <form class="filters" onsubmit="return false"><label class="q">${t.q}<input type="search" data-k="q" value="${esc(state.q)}"></label>
 ${REGION === "international" ? `<label>${t.country}<select data-k="c">${opt("", t.all, state.c)}${countries}</select></label>` : ""}
 <label>${t.theme}<select data-k="t">${opt("", t.allThemes, state.t)}${Object.entries(META.themes).map(([k, v]) => opt(k, v[lang], state.t)).join("")}</select></label>
@@ -127,7 +135,7 @@ ${REGION === "international" ? `<label>${t.country}<select data-k="c">${opt("", 
   document.getElementById("recent").addEventListener("change", e => { state.r = e.target.checked ? "1" : ""; redraw(); });
   document.getElementById("reset").addEventListener("click", () => { Object.assign(state, DEFAULTS); shown = PAGE; frame(); });
   document.getElementById("more").addEventListener("click", () => { shown += PAGE; draw(); });
-  document.getElementById("lang").addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; frame(); });
+  Lang.bind(() => { lang = Lang.current; frame(); });
   draw();
 }
 frame();
