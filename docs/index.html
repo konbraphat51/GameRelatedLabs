@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゲーム研究 指導教員リスト</title>
+<meta name="description" content="日本デジタルゲーム学会・IEEE CoG・FDG・DiGRAの継続的な投稿者と、その現在の所属・指導可能性">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home">
+<header class="top"><div class="bar"><a class="brand" href="./">ゲーム研究 指導教員リスト</a></div></header>
+<main>
+<h1>ゲーム研究を続けている人は、<br>いまどこで教えているか</h1>
+<p class="lead">日本デジタルゲーム学会、IEEE CoG（旧CIG）、FDG、DiGRAに、合わせて<b id="r0"></b>本以上、<b id="r1"></b>年以上にわたって登場した著者<b id="n"></b>人の、現在の所属と指導の可能性をまとめています。</p>
+<nav class="doors">
+<a href="japan/"><strong>日本版</strong><span>国内で大学院指導の見込みがある人</span><em id="jp"></em></a>
+<a href="international/" lang="en"><strong>International</strong><span>Likely supervisors outside Japan</span><em id="intl"></em></a>
+</nav>
+<section>
+<h2>集計の対象</h2>
+<table class="plain"><thead><tr><th>会議・学会</th><th>論文数</th><th>収録年</th></tr></thead><tbody id="venues"></tbody></table>
+<p>日本デジタルゲーム学会は、学会誌『デジタルゲーム学研究』と、J-STAGEに公開されている年次大会・夏季研究発表大会の予稿集が対象です。書誌はCiNii Researchから取得していて、年次大会は2019年以降、夏季大会は2021年以降だけが入っています。DiGRAは要旨のみの発表と、電子図書館に収録された地域大会を含みます。</p>
+</section>
+<section>
+<h2>指導可能性の読み方</h2>
+<dl>
+<dt>大学院指導を確認</dt><dd>大学院担当や院生の受け入れを、大学・研究室などのページで確認できた人です。</dd>
+<dt>大学院指導の可能性が高い</dt><dd>教授・准教授・講師（lecturer）などの常勤職にあり、大学院での指導が見込まれる人です。大学院担当かどうかは直接確認していません。</dd>
+<dt>大学院は未確認</dt><dd>教員職は確認できたものの、大学院を担当しているか分からない人です。</dd>
+<dt>要再確認</dt><dd>根拠が4年以上前、リンク切れ、職位が不明など、情報が古い可能性がある人です。</dd>
+</dl>
+<p>「本人登録（ORCID）」と表示される人は、本人がORCIDに登録した現職だけを根拠にしています。異動や退職が反映されていないことがあります。定員、退職予定、受け入れの可否は調べていません。出願前に、必ず本人か大学の最新情報を確認してください。</p>
+</section>
+<section>
+<h2>データの出典</h2>
+<p>書誌は<a href="https://dblp.org/">DBLP</a>、<a href="https://dl.digra.org/">DiGRA Digital Library</a>、<a href="https://cir.nii.ac.jp/">CiNii Research</a>、所属と職位は<a href="https://openalex.org/">OpenAlex</a>、<a href="https://orcid.org/">ORCID</a>と、各人の欄にリンクした大学等のページによります。最終更新は<span id="upd"></span>です。</p>
+<p>教員の一覧は<a href="data/supervisors.csv">CSV</a>でも取得できます。誤りの指摘や掲載内容の修正は<a href="https://github.com/konbraphat51/GameRelatedLabs/issues">GitHubのIssue</a>へお願いします。</p>
+</section>
+<section id="en" lang="en">
+<h2>Method in English</h2>
+<p>The list covers authors with at least <span class="r0"></span> papers in at least <span class="r1"></span> different years, counted across DiGRA JAPAN (journal and conference proceedings), IEEE CoG (CIG until 2018), FDG and DiGRA (full papers and abstracts).</p>
+<dl>
+<dt>Graduate supervision confirmed</dt><dd>A university or lab page shows that the person supervises graduate students or belongs to a graduate school.</dd>
+<dt>Likely to supervise</dt><dd>The person holds a regular post such as professor or lecturer. Graduate supervision itself was not confirmed.</dd>
+<dt>Check again</dt><dd>The source is at least four years old, the link is dead, or the title is unclear.</dd>
+<dt>Self-reported (ORCID)</dt><dd>The only source is the current post in the person's own ORCID record, which may be out of date.</dd>
+</dl>
+<p>Openings, capacity and planned retirements were not checked. Please report mistakes as a <a href="https://github.com/konbraphat51/GameRelatedLabs/issues">GitHub issue</a>.</p>
+</section>
+</main>
+<script src="data/people.js"></script>
+<script>
+const $=i=>document.getElementById(i),fac=PEOPLE.filter(p=>p.status==="faculty"&&(p.grad==="yes"||p.grad==="likely"));
+document.querySelectorAll("#r0,.r0").forEach(e=>e.textContent=META.rule[0]);document.querySelectorAll("#r1,.r1").forEach(e=>e.textContent=META.rule[1]);$("n").textContent=PEOPLE.length.toLocaleString();
+$("jp").textContent=fac.filter(p=>p.country==="JP").length+"人";$("intl").textContent=fac.filter(p=>p.country!=="JP").length+" people";$("upd").textContent=META.updated;
+const V={DiGRAJ:"日本デジタルゲーム学会",CoG:"IEEE CoG（2018年までCIG）",FDG:"FDG",DiGRA:"DiGRA"};
+for(const k in V){const r=$("venues").insertRow(),m=META.venues[k];[V[k],m.papers.toLocaleString(),m.first+"–"+m.last].forEach(t=>r.insertCell().textContent=t)}
+</script>
+</body>
+</html>

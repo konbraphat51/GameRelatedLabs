@@ -1,0 +1,8 @@
+{
+  "min_papers": 3,
+  "min_distinct_years": 2,
+  "recheck_after_years": 2,
+  "dblp_streams": {"cig": "CoG", "fdg": "FDG", "digra": "DiGRA"},
+  "digra_oai": "https://dl.digra.org/index.php/dl/oai",
+  "cinii_issn": {"journal": ["18820913", "24344052"], "summer": ["27584801"], "annual": ["27586480"]}
+}
