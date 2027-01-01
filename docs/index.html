@@ -6,22 +6,23 @@
 <title>ゲーム研究 指導教員リスト</title>
 <meta name="description" content="日本デジタルゲーム学会・IEEE CoG・FDG・DiGRAの継続的な投稿者と、その現在の所属・指導可能性">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/lang.js"></script>
 </head>
 <body class="home">
-<header class="top"><div class="bar"><a class="brand" href="./">ゲーム研究 指導教員リスト</a></div></header>
-<main>
+<header class="top"><div class="bar"><a class="brand" href="./">ゲーム研究 指導教員リスト</a><div id="switch"></div></div></header>
+<main data-l="ja" lang="ja">
 <h1>ゲーム研究を続けている人は、<br>いまどこで教えているか</h1>
-<p class="lead">日本デジタルゲーム学会、IEEE CoG（旧CIG）、FDG、DiGRAに、合わせて<b id="r0"></b>本以上、<b id="r1"></b>年以上にわたって登場した著者<b id="n"></b>人の、現在の所属と指導の可能性をまとめています。</p>
+<p class="lead">日本デジタルゲーム学会、IEEE CoG（旧CIG）、FDG、DiGRAに、合わせて<b class="r0"></b>本以上、<b class="r1"></b>年以上にわたって登場した著者<b class="n"></b>人の、現在の所属と指導の可能性をまとめています。</p>
 <nav class="doors">
-<a href="japan/"><strong>日本版</strong><span>国内で大学院指導の見込みがある人</span><em id="jp"></em></a>
-<a href="international/" lang="en"><strong>International</strong><span>Likely supervisors outside Japan</span><em id="intl"></em></a>
+<a href="japan/"><strong>日本版</strong><span>国内で大学院指導の見込みがある人</span><em class="jp"></em></a>
+<a href="international/"><strong>国際版</strong><span>海外で大学院指導の見込みがある人</span><em class="intl"></em></a>
 </nav>
 <section>
 <h2>集計の対象</h2>
-<table class="plain"><thead><tr><th>会議・学会</th><th>論文数</th><th>収録年</th></tr></thead><tbody id="venues"></tbody></table>
+<table class="plain"><thead><tr><th>会議・学会</th><th>論文数</th><th>収録年</th></tr></thead><tbody class="venues"></tbody></table>
 <p>日本デジタルゲーム学会は、学会誌『デジタルゲーム学研究』と、J-STAGEに公開されている年次大会・夏季研究発表大会の予稿集が対象です。書誌はCiNii Researchから取得していて、年次大会は2019年以降、夏季大会は2021年以降だけが入っています。DiGRAは要旨のみの発表と、電子図書館に収録された地域大会を含みます。</p>
 </section>
-<section>
+<section class="method">
 <h2>指導可能性の読み方</h2>
 <dl>
 <dt>大学院指導を確認</dt><dd>大学院担当や院生の受け入れを、大学・研究室などのページで確認できた人です。</dd>
@@ -33,28 +34,63 @@
 </section>
 <section>
 <h2>データの出典</h2>
-<p>書誌は<a href="https://dblp.org/">DBLP</a>、<a href="https://dl.digra.org/">DiGRA Digital Library</a>、<a href="https://cir.nii.ac.jp/">CiNii Research</a>、所属と職位は<a href="https://openalex.org/">OpenAlex</a>、<a href="https://orcid.org/">ORCID</a>と、各人の欄にリンクした大学等のページによります。最終更新は<span id="upd"></span>です。</p>
+<p>書誌は<a href="https://dblp.org/">DBLP</a>、<a href="https://dl.digra.org/">DiGRA Digital Library</a>、<a href="https://cir.nii.ac.jp/">CiNii Research</a>、所属と職位は<a href="https://openalex.org/">OpenAlex</a>、<a href="https://orcid.org/">ORCID</a>と、各人の欄にリンクした大学等のページによります。最終更新は<span class="upd"></span>です。</p>
 <p>教員の一覧は<a href="data/supervisors.csv">CSV</a>でも取得できます。誤りの指摘や掲載内容の修正は<a href="https://github.com/konbraphat51/GameRelatedLabs/issues">GitHubのIssue</a>へお願いします。</p>
 </section>
-<section id="en" lang="en">
-<h2>Method in English</h2>
-<p>The list covers authors with at least <span class="r0"></span> papers in at least <span class="r1"></span> different years, counted across DiGRA JAPAN (journal and conference proceedings), IEEE CoG (CIG until 2018), FDG and DiGRA (full papers and abstracts).</p>
+</main>
+<main data-l="en" lang="en">
+<h1>Where the people who keep publishing game research teach now</h1>
+<p class="lead">This site lists the current posts and likely supervision status of <b class="n"></b> authors with at least <b class="r0"></b> papers in at least <b class="r1"></b> different years, counted across DiGRA JAPAN, IEEE CoG (formerly CIG), FDG and DiGRA.</p>
+<nav class="doors">
+<a href="japan/"><strong>Japan</strong><span>Likely graduate supervisors in Japan</span><em class="jp"></em></a>
+<a href="international/"><strong>International</strong><span>Likely graduate supervisors outside Japan</span><em class="intl"></em></a>
+</nav>
+<section>
+<h2>What is counted</h2>
+<table class="plain"><thead><tr><th>Conference or society</th><th>Papers</th><th>Years covered</th></tr></thead><tbody class="venues"></tbody></table>
+<p>DiGRA JAPAN covers its journal and the proceedings of its annual and summer conferences published on J-STAGE. These records come from CiNii Research, which has the annual conference only from 2019 and the summer conference only from 2021. DiGRA includes abstract-only presentations and the regional conferences held in its digital library.</p>
+</section>
+<section class="method">
+<h2>How to read the supervision status</h2>
 <dl>
-<dt>Graduate supervision confirmed</dt><dd>A university or lab page shows that the person supervises graduate students or belongs to a graduate school.</dd>
-<dt>Likely to supervise</dt><dd>The person holds a regular post such as professor or lecturer. Graduate supervision itself was not confirmed.</dd>
-<dt>Check again</dt><dd>The source is at least four years old, the link is dead, or the title is unclear.</dd>
-<dt>Self-reported (ORCID)</dt><dd>The only source is the current post in the person's own ORCID record, which may be out of date.</dd>
+<dt>Graduate supervision confirmed</dt><dd>A university or lab page shows that the person teaches in a graduate school or takes graduate students.</dd>
+<dt>Likely to supervise</dt><dd>The person holds a regular post, such as professor, associate professor or lecturer, where graduate supervision is expected. Supervision itself was not confirmed.</dd>
+<dt>Graduate programme not checked</dt><dd>The teaching post was confirmed, but it is not known whether the person teaches in a graduate programme.</dd>
+<dt>Check again</dt><dd>The information may be out of date: the source is at least four years old, the link is dead, or the title is unclear.</dd>
 </dl>
-<p>Openings, capacity and planned retirements were not checked. Please report mistakes as a <a href="https://github.com/konbraphat51/GameRelatedLabs/issues">GitHub issue</a>.</p>
+<p>For people marked “Self-reported (ORCID)”, the only source is the current post they entered in ORCID, so a move or retirement may be missing. Openings, capacity and planned retirements were not checked. Always confirm the latest information with the person or university before applying.</p>
+<p>Department names in Japan are shown in Japanese, as on the source pages.</p>
+</section>
+<section>
+<h2>Data sources</h2>
+<p>Papers come from <a href="https://dblp.org/">DBLP</a>, the <a href="https://dl.digra.org/">DiGRA Digital Library</a> and <a href="https://cir.nii.ac.jp/">CiNii Research</a>. Affiliations and titles come from <a href="https://openalex.org/">OpenAlex</a>, <a href="https://orcid.org/">ORCID</a> and the university or other pages linked from each entry. Last updated <span class="upd"></span>.</p>
+<p>The list of faculty is also available as <a href="data/supervisors.csv">CSV</a>. Please report mistakes or request corrections through <a href="https://github.com/konbraphat51/GameRelatedLabs/issues">GitHub issues</a>.</p>
 </section>
 </main>
 <script src="data/people.js"></script>
 <script>
-const $=i=>document.getElementById(i),fac=PEOPLE.filter(p=>p.status==="faculty"&&(p.grad==="yes"||p.grad==="likely"));
-document.querySelectorAll("#r0,.r0").forEach(e=>e.textContent=META.rule[0]);document.querySelectorAll("#r1,.r1").forEach(e=>e.textContent=META.rule[1]);$("n").textContent=PEOPLE.length.toLocaleString();
-$("jp").textContent=fac.filter(p=>p.country==="JP").length+"人";$("intl").textContent=fac.filter(p=>p.country!=="JP").length+" people";$("upd").textContent=META.updated;
-const V={DiGRAJ:"日本デジタルゲーム学会",CoG:"IEEE CoG（2018年までCIG）",FDG:"FDG",DiGRA:"DiGRA"};
-for(const k in V){const r=$("venues").insertRow(),m=META.venues[k];[V[k],m.papers.toLocaleString(),m.first+"–"+m.last].forEach(t=>r.insertCell().textContent=t)}
+const TEXT={
+ja:{brand:"ゲーム研究 指導教員リスト",people:n=>n+"人",V:{DiGRAJ:"日本デジタルゲーム学会",CoG:"IEEE CoG（2018年までCIG）",FDG:"FDG",DiGRA:"DiGRA"}},
+en:{brand:"Game Research Supervisors",people:n=>n+" people",V:{DiGRAJ:"DiGRA JAPAN",CoG:"IEEE CoG (CIG until 2018)",FDG:"FDG",DiGRA:"DiGRA"}}};
+const fac=PEOPLE.filter(p=>p.status==="faculty"&&(p.grad==="yes"||p.grad==="likely")),jp=fac.filter(p=>p.country==="JP").length;
+// Both languages are in the page (data-l) and style.css shows one of them: fill in the numbers of each.
+for(const l in TEXT){
+  const t=TEXT[l],root=document.querySelector(`main[data-l=${l}]`),put=(c,x)=>root.querySelectorAll("."+c).forEach(e=>e.textContent=x);
+  put("r0",META.rule[0]);put("r1",META.rule[1]);put("n",PEOPLE.length.toLocaleString());put("upd",META.updated);
+  put("jp",t.people(jp));put("intl",t.people(fac.length-jp));
+  for(const k in t.V){const r=root.querySelector(".venues").insertRow(),m=META.venues[k];[t.V[k],m.papers.toLocaleString(),m.first+"–"+m.last].forEach(x=>r.insertCell().textContent=x)}
+}
+function show(){
+  const l=Lang.current,carry=Lang.param&&"?lang="+Lang.param;
+  document.title=document.querySelector(".brand").textContent=TEXT[l].brand;
+  document.getElementById("switch").innerHTML=Lang.switcher();Lang.bind(show);
+  document.querySelectorAll(".doors a").forEach(a=>a.search=carry);
+  document.querySelectorAll(".method").forEach(e=>e.id=e.closest("main").dataset.l===l?"method":"");
+  try{history.replaceState(null,"",location.pathname+carry+location.hash)}catch{/* file:// */}
+}
+show();
+// The id is set above, after the browser looked for it.
+if(location.hash==="#method")document.getElementById("method").scrollIntoView();
 </script>
 </body>
 </html>

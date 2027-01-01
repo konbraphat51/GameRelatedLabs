@@ -1,51 +1,59 @@
-# ゲーム研究 指導教員リスト
+# Game Research Supervisors
 
-日本デジタルゲーム学会、IEEE CoG(旧CIG)、FDG、DiGRAに継続して登場する著者を抽出し、現在どこで指導を受けられそうかをまとめた静的サイトです。
+English | [日本語](README.ja.md)
 
-- `docs/` : GitHub Pagesで公開するサイト(日本版、国際版。どちらも日英切り替え可)
-- `data/` : 書誌、所属、確認結果
-- `scripts/` : 更新用スクリプト(Python 3.9以上。追加パッケージは不要)
+A static site that picks out authors who appear repeatedly at DiGRA JAPAN, IEEE CoG (formerly CIG), FDG and DiGRA, and shows where you may be able to study under them now.
 
-## 公開の設定(最初の1回)
+- `docs/`: the site published with GitHub Pages (home, Japan and International pages, all in Japanese and English)
+- `data/`: bibliography, affiliations and review results
+- `scripts/`: update scripts (Python 3.9 or later, no extra packages)
 
-リポジトリの Settings → Pages で、Source を「Deploy from a branch」、Branch を `main`、フォルダを `/docs` にします。
+## Publishing (first time only)
 
-## 対象者の条件
+In the repository, open Settings → Pages, set Source to "Deploy from a branch", Branch to `main` and the folder to `/docs`.
 
-4つの会議・学会の合計で、**3本以上**、かつ**異なる2年以上**に登場した人です。`config.json` の `min_papers` と `min_distinct_years` で変えられます。合同開催だったDiGRA/FDG 2016の論文は1本と数えます。
+## Display language
 
-## 毎年の更新
+Switch with "日本語 / English" at the top right of each page. The choice is saved in the browser and used on every page. Without a saved choice, the site is in Japanese if the browser language is Japanese, and in English otherwise. Add `?lang=ja` or `?lang=en` to a URL to open it in that language.
 
-毎年11月10日に、GitHub Actionsが更新用のIssueを作ります。Issueには、その時点で増えた論文と、調べる人の数が入ります。手順は次のとおりです。
+The text of the home page is in `docs/index.html`, and that of the lists is in `T` in `docs/assets/app.js`. English versions of Japanese job titles are in `TITLES` in the same file; a title that is not listed there is shown in the original. Names of departments and graduate schools in Japan stay in Japanese in the English display.
+
+## Who is listed
+
+People with **at least 3 papers** in **at least 2 different years**, counted across the four venues. Change this with `min_papers` and `min_distinct_years` in `config.json`. A paper from DiGRA/FDG 2016, which was a joint conference, counts once.
+
+## Yearly update
+
+Every year on 10 November, GitHub Actions opens an issue for the update. It reports how many papers were added and how many people need to be reviewed. The steps are:
 
 ```
-python scripts/update.py                        # 書誌と所属を取り直して、サイトを作る
-# data/review_queue.jsonl の人を調べ、結果を reviews.jsonl に書く
-python scripts/import_reviews.py reviews.jsonl  # 調べた結果を取り込む
-python scripts/build.py                         # サイトを作り直す
+python scripts/update.py                        # fetch bibliography and affiliations again, and build the site
+# review the people in data/review_queue.jsonl and write the results to reviews.jsonl
+python scripts/import_reviews.py reviews.jsonl  # import the results
+python scripts/build.py                         # build the site again
 ```
 
-`review_queue.jsonl` に出るのは、新しく条件を満たした人と、確認から2年(`recheck_after_years`)たった人だけです。調べ方は [docs-review/REVIEW_GUIDE.md](docs-review/REVIEW_GUIDE.md) にあります。
+`review_queue.jsonl` lists only people who newly meet the criteria and people last checked two years ago or more (`recheck_after_years`). See [docs-review/REVIEW_GUIDE.md](docs-review/REVIEW_GUIDE.md) for how to review them.
 
-Issueを今すぐ作るには、Actionsタブの「Annual update issue」で「Run workflow」を押します。
+To create the issue right away, open "Annual update issue" in the Actions tab and press "Run workflow".
 
-> **注意:** 公開リポジトリでは、60日間動きがないと定期実行が自動で無効になります。無効になったときは、Actionsタブでこのワークフローを開き、「Enable workflow」を押してください。
+> **Note:** In a public repository, GitHub disables scheduled workflows after 60 days without activity. If that happens, open this workflow in the Actions tab and press "Enable workflow".
 
-### 手で直すファイル
+### Files to edit by hand
 
-| ファイル | 用途 |
+| File | Purpose |
 |---|---|
-| `data/verified.jsonl` | 個人ごとの確認結果。ORCIDの情報より優先されます。1行を直して `build.py` を実行すると反映されます |
-| `data/aliases.json` | 同一人物の別表記(改姓、漢字とローマ字など)をまとめる対応表 |
-| `scripts/themes.json` | 研究分野の名前と、論文題目から判定するための語 |
-| `config.json` | 対象者の条件と、集計する会議 |
+| `data/verified.jsonl` | Review result for each person. It takes priority over ORCID. Edit a line and run `build.py` to apply it |
+| `data/aliases.json` | Maps different spellings of the same person (name changes, Japanese and romanized names, and so on) |
+| `scripts/themes.json` | Names of the research areas and the words used to detect them in paper titles |
+| `config.json` | Criteria for the list and the venues to count |
 
-DBLPにある会議を足すには、`config.json` の `dblp_streams` に追加し、`docs/assets/app.js` の `VENUES`、`V`、`Vl` と、`docs/index.html` の `V` にも表示名を加えます。
+To add a venue that is in DBLP, add it to `dblp_streams` in `config.json`, then add its display name to `VENUES`, `V` and `Vl` in `docs/assets/app.js` and to `V` in `TEXT` (both languages) in `docs/index.html`.
 
-## 出典と限界
+## Sources and limitations
 
-- 書誌: [DBLP](https://dblp.org/)、[DiGRA Digital Library](https://dl.digra.org/)、[CiNii Research](https://cir.nii.ac.jp/)
-- 所属と職位: [OpenAlex](https://openalex.org/)、[ORCID](https://orcid.org/)、各人の根拠ページ
-- 日本デジタルゲーム学会の大会予稿は、年次大会が2019年以降、夏季大会が2021年以降だけです。それより前の発表は数えていません。
-- 日本語名とローマ字名は、確認できた人だけを結び付けています。結び付いていない人は、論文数が少なく数えられたり、条件から漏れたりします。
-- 受け入れの可否、定員、退職予定は調べていません。
+- Bibliography: [DBLP](https://dblp.org/), [DiGRA Digital Library](https://dl.digra.org/), [CiNii Research](https://cir.nii.ac.jp/)
+- Affiliations and titles: [OpenAlex](https://openalex.org/), [ORCID](https://orcid.org/) and the source page given for each person
+- DiGRA JAPAN proceedings are covered only from 2019 for the annual conference and from 2021 for the summer conference. Earlier presentations are not counted.
+- Japanese and romanized names are linked only where the match was confirmed. People who are not linked may have too few papers counted, or may be missing from the list.
+- Openings, capacity and planned retirements were not checked.

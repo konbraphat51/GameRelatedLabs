@@ -12,6 +12,10 @@ a{color:var(--accent)}
 .bar nav a[aria-current]{color:var(--ink);font-weight:700;border-bottom:3px solid var(--accent)}
 button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:40px}
 button{cursor:pointer}
+.lang{display:flex}.lang button{min-height:36px;padding:4px 12px}
+.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+.lang button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:700}
+:root[lang=ja] [data-l=en],:root[lang=en] [data-l=ja]{display:none}
 main{max-width:1120px;margin:auto;padding:28px 20px 80px}
 h1{font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.35;margin:0 0 10px;text-wrap:balance}
 .lead{max-width:44em;color:var(--sub);margin:0 0 24px}
