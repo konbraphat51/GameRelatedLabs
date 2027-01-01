@@ -1,0 +1,40 @@
+name: Annual update issue
+
+on:
+  schedule:
+    # 10 November, after the summer and autumn conferences have been indexed.
+    - cron: "17 0 10 11 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: annual-update-issue
+
+jobs:
+  open-issue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Trial run, only to report what would change. Nothing is committed.
+      - name: Preview the update
+        id: preview
+        continue-on-error: true
+        run: python scripts/update.py
+      - name: Open the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW: ${{ steps.preview.outcome }}
+        run: |
+          title="$(date +%Y)年の指導教員リスト更新"
+          if gh issue list --state all --limit 200 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            echo "Already opened: $title"
+            exit 0
+          fi
+          if [ "$PREVIEW" = success ]; then python scripts/annual_issue.py > body.md; else python scripts/annual_issue.py --failed > body.md; fi
+          gh issue create --title "$title" --body-file body.md

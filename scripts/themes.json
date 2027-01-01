@@ -1,0 +1,62 @@
+{
+  "ai": {
+    "ja": "ゲームAI・エージェント",
+    "en": "Game AI & agents",
+    "re": "\\bai\\b|agent|monte.carlo|mcts|reinforcement|neural|deep learning|evolutionary|bot\\b|bots\\b|general (video )?game|search algorithm|learning to play|starcraft|\\bLLM|language model|人工知能|ＡＩ|(?-i:(?<![A-Za-z])AI(?![A-Za-z]))|エージェント|強化学習|深層学習|機械学習"
+  },
+  "pcg": {
+    "ja": "自動生成（PCG）・創作支援",
+    "en": "Procedural generation & co-creation",
+    "re": "procedural|generat(ion|ing|ive|or)|level design|mixed.initiative|co.creat|pcg|自動生成|生成"
+  },
+  "player": {
+    "ja": "プレイヤー体験・心理・モデリング",
+    "en": "Player experience, psychology & modeling",
+    "re": "player (experience|model|behavio|type|motivation|engagement)|psycholog|emotion|affect|motivation|enjoyment|flow\\b|immersion|engagement|personality|churn|telemetry|well.?being|addict|difficulty|楽しさ|面白さ|心理|感情|動機|モチベーション|没入|フロー|依存|プレイヤ|難易度|生理"
+  },
+  "narrative": {
+    "ja": "物語・ナラティブ",
+    "en": "Narrative & storytelling",
+    "re": "narrativ|stor(y|ies|ytelling)|interactive fiction|dialogue|character|drama|quest|物語|ナラティブ|シナリオ|キャラクタ"
+  },
+  "learning": {
+    "ja": "教育・シリアスゲーム・ゲーミフィケーション",
+    "en": "Learning, serious games & gamification",
+    "re": "educat|learn(ing|ers?) (game|with|through|in)|game.based learning|serious|gamif|teach|student|classroom|training|health|therap|rehabilit|教育|学習|シリアス|ゲーミフィケーション|授業|教材|訓練|健康|リハビリ"
+  },
+  "culture": {
+    "ja": "文化・社会・歴史",
+    "en": "Culture, society & history",
+    "re": "cultur|gender|queer|feminis|race|racial|women|girl|histor|politic|societ|social|communit|ideolog|coloni|heritage|preserv|archiv|representation|fan\\b|fandom|文化|社会|歴史|ジェンダー|保存|アーカイブ|コミュニティ|地域"
+  },
+  "theory": {
+    "ja": "ゲーム研究理論・哲学",
+    "en": "Game studies theory & philosophy",
+    "re": "ontolog|philosoph|ethic|moral|aesthetic|phenomenolog|hermeneut|ludolog|theor|definition|what is a|meaning|rhetoric|semio|critique|criticis|哲学|倫理|理論|定義|美学|概念|記号"
+  },
+  "design": {
+    "ja": "ゲームデザイン・開発",
+    "en": "Game design & development",
+    "re": "game design|design(ing|er)? |mechanic|game develop|game jam|prototyp|software engineering|playtest|balanc|ゲームデザイン|開発|制作|ゲームジャム|設計"
+  },
+  "hci": {
+    "ja": "HCI・VR/AR・インタフェース",
+    "en": "HCI, VR/AR & interfaces",
+    "re": "virtual reality|\\bvr\\b|augmented|mixed reality|interface|human.computer|user interaction|haptic|gesture|sensor|controller|accessib|eye.?track|wearable|physiolog|(?-i:(?<![A-Za-z])[VA]R(?![A-Za-z]))|仮想現実|拡張現実|インタフェース|インターフェース|コントローラ|触覚"
+  },
+  "esports": {
+    "ja": "eスポーツ・対戦・配信",
+    "en": "Esports, competition & streaming",
+    "re": "e-?sports?|competitive|streaming|twitch|spectat|moba|league of legends|dota|counter.strike|fighting game|ｅスポーツ|eスポーツ|対戦|実況|配信|観戦|格闘"
+  },
+  "industry": {
+    "ja": "産業・経済・課金",
+    "en": "Industry, economy & monetization",
+    "re": "industr|econom|monetiz|monetis|free.to.play|loot box|gacha|gambl|market|labou?r|business|regulation|産業|経済|課金|ガチャ|市場|ビジネス|ギャンブル|レーティング"
+  },
+  "graphics": {
+    "ja": "CG・音響・映像表現",
+    "en": "Graphics, audio & visuals",
+    "re": "graphic|render|animation|visual|audio|sound|music|camera|shader|3d\\b|ＣＧ|(?-i:(?<![A-Za-z])CG(?![A-Za-z]))|音|映像|描画|アニメーション|可視化|カメラ"
+  }
+}
